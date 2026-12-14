@@ -1,0 +1,5 @@
+.project-menu.project-wheel{--x:5vw;min-height:0;height:min(88svh,760px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;font-size:clamp(24px,3.3vw,52px)}
+.wheel-item{position:absolute;left:var(--x);top:50%;transform-origin:left center;border:0;background:none;padding:0;white-space:nowrap;font-size:inherit;font-weight:700;letter-spacing:-.05em;line-height:1.2;color:#111}
+.wheel-arrow{position:absolute;left:calc(var(--x) - 1.3em);top:50%;transform:translateY(-50%);line-height:1}
+@media(max-width:700px){.project-menu.project-wheel{--x:14vw;width:82%;height:380px;font-size:clamp(24px,7vw,34px)}}
+.project-wheel:active,.project-wheel:active .wheel-item{cursor:grabbing}

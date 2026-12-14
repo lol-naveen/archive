@@ -1,0 +1,44 @@
+.glitch-layer{position:absolute;inset:0;z-index:20;overflow:hidden;cursor:pointer}
+.glitch-block{position:absolute;color:#171717;font-family:'DM Mono',monospace;font-size:11px;line-height:1.9;letter-spacing:.08em}
+.glitch-line{display:block;position:relative;width:max-content;white-space:pre;opacity:0;visibility:hidden}
+.glitch-line::before,.glitch-line::after{content:attr(data-text);position:absolute;left:0;top:0;opacity:.7}
+.glitch-line::before{color:#6f93a0;clip-path:inset(0 0 55% 0);animation:slice-a 1.2s steps(1) infinite}
+.glitch-line::after{clip-path:inset(60% 0 0 0);animation:slice-b 1.2s steps(1) infinite}
+@keyframes slice-a{0%{transform:translateX(-7px)}25%{transform:translateX(3px)}50%,100%{transform:none}}
+@keyframes slice-b{0%{transform:translateX(6px)}25%{transform:translateX(-4px)}50%,100%{transform:none}}
+
+/* Glitch ke time intro text chhupa rahe */
+.intro.intro-playing .intro-copy{visibility:hidden}
+
+/* Pehli screen ki video */
+.opening-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Video aur white screen ke beech halka gradient */
+.opening::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff);pointer-events:none}
+.opening .opening-bottom{z-index:1;color:#333}
+/* ===== Bikhri hui photos ===== */
+.constellation .orbit{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.constellation .orbit::before{display:none}
+.orbit .orbit-tile{right:auto;bottom:auto;height:auto}
+
+/* left = daayein-baayein, top = upar-neeche, width = size, rotate = tedhapan */
+.orbit .tile-a{left:8%;top:12%;width:11vw;aspect-ratio:4/3;rotate:-7deg}
+.orbit .tile-b{left:24%;top:7%;width:7vw;aspect-ratio:3/4;rotate:5deg}
+.orbit .tile-c{left:37%;top:17%;width:13vw;aspect-ratio:4/3;rotate:-3deg}
+.orbit .tile-d{left:58%;top:8%;width:8vw;aspect-ratio:1;rotate:8deg}
+.orbit .tile-e{left:76%;top:13%;width:12vw;aspect-ratio:4/5;rotate:-5deg}
+.orbit .tile-f{left:15%;top:39%;width:8vw;aspect-ratio:3/4;rotate:4deg}
+.orbit .tile-g{left:29%;top:48%;width:10vw;aspect-ratio:1;rotate:-9deg}
+.orbit .tile-h{left:49%;top:40%;width:9vw;aspect-ratio:3/4;rotate:6deg}
+.orbit .tile-i{left:65%;top:46%;width:13vw;aspect-ratio:3/2;rotate:-2deg}
+.orbit .tile-j{left:4%;top:68%;width:12vw;aspect-ratio:3/2;rotate:7deg}
+.orbit .tile-k{left:41%;top:70%;width:11vw;aspect-ratio:4/3;rotate:3deg}
+.orbit .tile-l{left:78%;top:66%;width:8vw;aspect-ratio:3/4;rotate:-8deg}
+
+/* Phone par photos thodi badi */
+@media(max-width:700px){.constellation .orbit .orbit-tile{width:22vw}}
+/* 3 nayi photos */
+.orbit .tile-m{left:86%;top:44%;width:9vw;aspect-ratio:3/4;rotate:6deg}
+.orbit .tile-n{left:23%;top:72%;width:9vw;aspect-ratio:1;rotate:-6deg}
+.orbit .tile-o{left:60%;top:72%;width:10vw;aspect-ratio:4/3;rotate:-4deg}
+@media(max-width:700px){.orbit .tile-m{left:74%}}
