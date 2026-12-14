@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import './style.css';
 import GlitchIntro from './GlitchIntro.jsx';
 import ProjectWheel from './ProjectWheel.jsx';
-import Gallery from './Gallery.jsx';
+import Gallery from './gallery.jsx';
 
 const projects = [
  {id:'blob tracking',title:'blob tracking',kind:'interactive experiment',desc:'A playful experiment exploring motion, shape and interaction. Replace this description with your own project story.',image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',cta:'try it out'},
