@@ -1,4 +1,5 @@
-.cloud{position:relative;width:min(92vw,112svh);height:82svh;min-height:500px;--s:clamp(42px,min(4.6vw,8.6svh),84px)}
+
+.cloud{position:relative;width:min(92vw,112svh);height:82svh;min-height:500px;--s:clamp(45px,min(4.97vw,9.29svh),91px)}
 .cloud-item{position:absolute;width:calc(var(--s) * var(--k));height:calc(var(--s) * var(--k));transform:translate(-50%,-50%);border:0;padding:0;background:none;transition:transform .3s}
 .cloud-item img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px #0003)}
 .cloud-item:hover,.cloud-item:focus-visible{transform:translate(-50%,-50%) scale(1.35);z-index:3}
@@ -9,4 +10,4 @@
 .viewer span{font-family:'DM Mono',monospace;font-size:12px}
 @keyframes viewer-in{from{opacity:0}}
 @keyframes viewer-zoom{from{transform:scale(.6)}}
-@media(max-width:700px){.cloud{width:92vw;--s:10.5vw}}
+@media(max-width:700px){.cloud{width:92vw;--s:11.34vw}}
