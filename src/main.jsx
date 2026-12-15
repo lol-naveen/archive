@@ -66,8 +66,7 @@ function App(){
     <div className="preview"><img src={selected.image} alt={selected.title}/><span className="preview-index">0{active+1} / 07</span></div>
     <div className="project-info"><div><span className="project-kind">{selected.kind}</span><p>{selected.desc}</p></div><a href="#contact" className="learn">{selected.cta} <ArrowUpRight size={13}/></a></div>
    </div>
-   <div className="project-contact" id="contact"><span>Contact</span><div><a href="https://instagram.com/" target="_blank">Instagram</a><a href="mailto:hello@example.com">Email</a></div></div>
-   <button className="return" onClick={()=>document.getElementById('top')?.scrollIntoView({behavior:'smooth'})}>Return to top ↑</button>
+   <div className="project-contact" id="contact"><span>Contact</span><div><a href="https://instagram.com/j_naveeen" target="_blank" rel="noopener">Instagram</a><a href="mailto:njakhal5@gmail.com">Email</a></div></div>   <button className="return" onClick={()=>document.getElementById('top')?.scrollIntoView({behavior:'smooth'})}>Return to top ↑</button>
   </section>
   <footer><span>© NAVEEN 2026</span><span>MADE FOR NO PARTICULAR REASON.</span><button onClick={()=>document.getElementById('top')?.scrollIntoView({behavior:'smooth'})}>↑</button></footer>
  </main>
