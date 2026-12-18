@@ -101,7 +101,7 @@ export default function ProjectWheel({projects, active, onSelect}){
   return <div className="project-menu project-wheel" ref={box}
     onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
     onClickCapture={e => { if (dragged.current) e.stopPropagation(); }}>
-    <div className="menu-label">SELECTED WORK / 01—07</div>
+    <div className="menu-label">SELECTED WORK / 01—08</div>
     <span className="wheel-arrow">→</span>
     {projects.map((p, i) => <button key={p.id} className="wheel-item" onClick={() => onSelect(i)}>{p.title}</button>)}
   </div>;

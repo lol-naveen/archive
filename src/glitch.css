@@ -42,3 +42,6 @@
 .orbit .tile-n{left:23%;top:72%;width:9vw;aspect-ratio:1;rotate:-6deg}
 .orbit .tile-o{left:60%;top:72%;width:10vw;aspect-ratio:4/3;rotate:-4deg}
 @media(max-width:700px){.orbit .tile-m{left:74%}}
+.ocean{display:none}
+.opening-video{opacity:0;transition:opacity 1.2s ease}
+.opening-video.ready{opacity:1}
