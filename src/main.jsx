@@ -185,7 +185,7 @@ function App(){
             <span className="project-kind">{selected.kind}</span>
             <p>{selected.desc}</p>
           </div>
-          {selected.cta&&{selected.cta&&<a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>}
+          {selected.cta&&selected.cta&&<a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>}
         </div>
       </div>
 
