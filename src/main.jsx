@@ -13,7 +13,7 @@ const projects = [
     id:'banaunga',
     title:'banaunga',
     kind:'coming soon (shayad)',
-    desc:'Idea dimaag mein hai, code abhi chai mein dooba hua hai. Jaldi aayega. Ya nahi aayega.',
+    desc:'.',
     image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
     cta:'ruko zara'
   },
@@ -22,7 +22,7 @@ const projects = [
     id:'ban raha hai',
     title:'ban raha hai',
     kind:'in progress (sach mein)',
-    desc:'Kaam chal raha hai. Kitna chal raha hai, ye mat poochna.',
+    desc:'.',
     image:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85',
     cta:'dekhte hain'
   },
@@ -30,7 +30,7 @@ const projects = [
     id:'folder bana diya',
     title:'folder bana diya',
     kind:'phase 1 complete',
-    desc:'Folder bana diya hai aur naam bhi final kar diya. Baaki sab baad mein.',
+    desc:'Folder bana diya hai aur naam bhi final kar diya.',
     image:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1400&q=85',
     cta:'pakka?'
   },
@@ -59,13 +59,11 @@ const projects = [
     cta:'pakka?'
   },
   {
-    id:'summer edit',
-    title:'summer edit',
+    id:'Video Editing',
+    title:'Video Editing',
     kind:'video edit',
     desc:'A little video I edited during 2026 summer break.',
-    image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
-    video:'/summer.mp4',
-    cta:'watch it'
+    video:'/summer.mp4'
   }
 ];
 
@@ -187,7 +185,7 @@ function App(){
             <span className="project-kind">{selected.kind}</span>
             <p>{selected.desc}</p>
           </div>
-          <a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>
+          {selected.cta&&{selected.cta&&<a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>}
         </div>
       </div>
 
