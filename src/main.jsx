@@ -62,7 +62,7 @@ const projects = [
     id:'Video Editing',
     title:'Video Editing',
     kind:'video edit',
-    desc:'A little video I edited during 2026 summer break.',
+    desc:'A little video I edited during 2026 summer break. It got a million views and account suspension btw!',
     video:'/summer.mp4'
   }
 ];
