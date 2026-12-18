@@ -17,14 +17,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
     cta:'ruko zara'
   },
-  {
-    id:'shadeseat',
-    title:'shadeseat',
-    kind:'web app',
-    desc:'Enter where you are starting and where you are going, and it tells you which side to sit on to stay out of the sun.',
-    image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85',
-    cta:'try it out'
-  },
+   {id:'ShadeSeat',title:'ShadeSeat',kind:'web app',desc:'Enter where you start, where you are going and when. ShadeSeat tracks the sun along the real road and tells you which side to sit on bus or car to stay out of sun.',image:'/ShadeSeat.jpg',link:'https://shadeseat.pages.dev/',cta:'try it out'},
   {
     id:'ban raha hai',
     title:'ban raha hai',
@@ -194,7 +187,7 @@ function App(){
             <span className="project-kind">{selected.kind}</span>
             <p>{selected.desc}</p>
           </div>
-          <a href="#contact" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>
+          <a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>
         </div>
       </div>
 
