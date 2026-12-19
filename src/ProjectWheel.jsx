@@ -15,9 +15,21 @@ export default function ProjectWheel({projects, active, onSelect}){
   const drag = useRef(null);
   const dragged = useRef(false);
   const n = projects.length;
+  const realCount = projects.filter(p => !p.blank).length;
 
   // list ko gol ghumane ke liye
   const wrap = d => (((d % n) + n + n / 2) % n) - n / 2;
+  const mod = i => ((i % n) + n) % n;
+  const isReal = i => !projects[mod(i)].blank;
+
+  // sabse paas wala asli project (blank skip hote hain)
+  const nearestReal = r => {
+    for (let d = 0; d <= n; d++) {
+      if (isReal(r + d)) return r + d;
+      if (isReal(r - d)) return r - d;
+    }
+    return r;
+  };
 
   const draw = () => {
     box.current.querySelectorAll('.wheel-item').forEach((el, i) => {
@@ -30,8 +42,6 @@ export default function ProjectWheel({projects, active, onSelect}){
       el.style.transform = `translate(${a * a * BEND}px, calc(-50% + ${o * gap}px)) rotate(${o * ANGLE}deg)`;
     });
   };
-
-  const mod = i => ((i % n) + n) % n;
 
   // target wali jagah par aaram se rukna
   const settle = () => gsap.to(spin.current, {p: target.current, duration: 0.7, ease: 'power3.out', overwrite: true, onUpdate: draw});
@@ -58,14 +68,15 @@ export default function ProjectWheel({projects, active, onSelect}){
     const gap = parseFloat(getComputedStyle(item).fontSize) * GAP;
     spin.current.p = d.p - dy / gap;
     draw();
-    onSelect(mod(Math.round(spin.current.p)));
+    const i = mod(Math.round(spin.current.p));
+    if (isReal(i)) onSelect(i);
   };
 
   const end = () => {
     if (!drag.current) return;
     drag.current = null;
     if (dragged.current) {
-      target.current = Math.round(spin.current.p);
+      target.current = nearestReal(Math.round(spin.current.p));
       onSelect(mod(target.current));
     }
     settle();
@@ -87,7 +98,14 @@ export default function ProjectWheel({projects, active, onSelect}){
       e.preventDefault();
       if (Date.now() - last < 350 || Math.abs(e.deltaY) < 4) return;
       last = Date.now();
-      onSelect(current => (current + Math.sign(e.deltaY) + n) % n);
+      const dir = Math.sign(e.deltaY);
+      onSelect(current => {
+        for (let k = 1; k <= n; k++) {
+          const c = mod(current + dir * k);
+          if (isReal(c)) return c;
+        }
+        return current;
+      });
     };
     el.addEventListener('wheel', onWheel, {passive: false});
     window.addEventListener('resize', draw);
@@ -101,8 +119,10 @@ export default function ProjectWheel({projects, active, onSelect}){
   return <div className="project-menu project-wheel" ref={box}
     onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
     onClickCapture={e => { if (dragged.current) e.stopPropagation(); }}>
-    <div className="menu-label">SELECTED WORK / 01—08</div>
+    <div className="menu-label">SELECTED WORK / 01—{String(realCount).padStart(2, '0')}</div>
     <span className="wheel-arrow">→</span>
-    {projects.map((p, i) => <button key={p.id} className="wheel-item" onClick={() => onSelect(i)}>{p.title}</button>)}
+    {projects.map((p, i) => p.blank
+      ? <span key={p.id} className="wheel-item" aria-hidden="true"></span>
+      : <button key={p.id} className="wheel-item" onClick={() => onSelect(i)}>{p.title}</button>)}
   </div>;
 }

@@ -7,81 +7,24 @@ import GlitchIntro from './GlitchIntro.jsx';
 import ProjectWheel from './ProjectWheel.jsx';
 import Gallery from './gallery.jsx';
 
+// Wheel ke khaali slot (curve banaye rakhne ke liye). Naya project aaye to ek blank ki jagah usse likh do
+const blank = n => ({id:'blank-'+n, title:'', blank:true});
+
 const projects = [
-  {
-    id:'banaunga',
-    title:'banaunga',
-    kind:'coming soon (shayad)',
-    desc:'.',
-    image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
-    cta:'ruko zara'
-  },
-   {id:'ShadeSeat',title:'ShadeSeat',kind:'web app',desc:'Enter where you start, where you are going and when. ShadeSeat tracks the sun along the real road and tells you which side to sit on bus or car to stay out of sun.',image:'/ShadeSeat.jpg',link:'https://shadeseat.pages.dev/',cta:'try it out'},
-  {
-    id:'ban raha hai',
-    title:'ban raha hai',
-    kind:'in progress (sach mein)',
-    desc:'.',
-    image:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85',
-    cta:'dekhte hain'
-  },
-  {
-    id:'folder bana diya',
-    title:'folder bana diya',
-    kind:'phase 1 complete',
-    desc:'Folder bana diya hai aur naam bhi final kar diya.',
-    image:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1400&q=85',
-    cta:'pakka?'
-  },
-  {
-    id:'aadha hua',
-    title:'aadha hua',
-    kind:'almost there',
-    desc:'Aadha ho gaya. Baaki aadha pehle aadhe se zyada mushkil nikla.',
-    image:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=85',
-    cta:'ruko zara'
-  },
-  {
-    id:'kal pakka',
-    title:'kal pakka',
-    kind:'dobara kal',
-    desc:'Kal pakka dikhaunga. Kal bhi yahi likha tha.',
-    image:'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=85',
-    cta:'dekhte hain'
-  },
-  {
-    id:'bug nahi feature',
-    title:'bug nahi feature',
-    kind:'officially',
-    desc:'Jo tumhe bug lag raha hai, wo feature hai. Maine pehle se socha tha.',
-    image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85',
-    cta:'pakka?'
-  },
+  {id:'ShadeSeat',title:'ShadeSeat',kind:'web app',desc:'Enter where you start, where you are going and when. ShadeSeat tracks the sun along the real road and tells you which side to sit on bus or car to stay out of sun.',image:'/ShadeSeat.jpg',link:'https://shadeseat.pages.dev/',cta:'try it out'},
   {
     id:'Video Editing',
     title:'Video Editing',
     kind:'video edit',
     desc:'A little video I edited during 2026 summer break. It got a million views and account suspension btw!',
     video:'/summer.mp4'
-  }
-];
-
-const tiles = [
-  ['https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=240&q=75','tile-a'],
-  ['https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=240&q=75','tile-b'],
-  ['https://images.unsplash.com/photo-1519681393784-d120267933ba?w=240&q=75','tile-c'],
-  ['https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=240&q=75','tile-d'],
-  ['https://images.unsplash.com/photo-1500534623283-312aade485b7?w=240&q=75','tile-e'],
-  ['https://images.unsplash.com/photo-1500534314209-a25e609c0a3a?w=240&q=75','tile-f'],
-  ['https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=240&q=75','tile-g'],
-  ['https://images.unsplash.com/photo-1472396961693-142e6e269027?w=240&q=75','tile-h'],
-  ['https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=240&q=75','tile-i'],
-  ['https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=240&q=75','tile-j'],
-  ['https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=240&q=75','tile-k'],
-  ['https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=240&q=75','tile-l'],
-  ['https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=240&q=75','tile-m'],
-  ['https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=240&q=75','tile-n'],
-  ['https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=240&q=75','tile-o']
+  },
+  blank(1),
+  blank(2),
+  blank(3),
+  blank(4),
+  blank(5),
+  blank(6)
 ];
 
 function Emblem(){
@@ -93,12 +36,14 @@ function Emblem(){
 
 function App(){
   const [entered,setEntered] = useState(false);
-  const [active,setActive] = useState(1);
+  const [active,setActive] = useState(0);
   const [sound,setSound] = useState(false);
   const audioRef = useRef(null);
   const [introDone,setIntroDone] = useState(false);
 
   const selected = projects[active];
+  const realTotal = projects.filter(p=>!p.blank).length;
+  const realNumber = projects.slice(0,active+1).filter(p=>!p.blank).length;
 
   useLayoutEffect(()=>{
     if(introDone){
@@ -145,7 +90,7 @@ function App(){
 
     <section className="constellation" aria-label="Image collection">
       <div className="constellation-title">A FEW FRAGMENTS / 2026</div>
-      <Gallery fallback={tiles.map(t=>t[0])}/>
+      <Gallery fallback={[]}/>
       <div className="constellation-caption">bits and pieces<br/>from here and there.</div>
     </section>
 
@@ -165,11 +110,11 @@ function App(){
               controls
               style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}
             />
-          ) : (
+          ) : selected.image ? (
             <img src={selected.image} alt={selected.title}/>
-          )}
+          ) : null}
           <span className="preview-index">
-            {String(active+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}
+            {String(realNumber).padStart(2,'0')} / {String(realTotal).padStart(2,'0')}
           </span>
         </div>
 
@@ -178,7 +123,7 @@ function App(){
             <span className="project-kind">{selected.kind}</span>
             <p>{selected.desc}</p>
           </div>
-          {selected.cta&&selected.cta&&<a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>}
+          {selected.cta&&<a href={selected.link||'#contact'} target={selected.link?'_blank':undefined} rel="noopener" className="learn">{selected.cta} <ArrowUpRight size={13}/></a>}
         </div>
       </div>
 
