@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, useState} from 'react';
+import React, {useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowUpRight, ArrowUp, Volume2, VolumeX} from 'lucide-react';
 import gsap from 'gsap';
@@ -95,6 +95,7 @@ function App(){
   const [entered,setEntered] = useState(false);
   const [active,setActive] = useState(1);
   const [sound,setSound] = useState(false);
+  const audioRef = useRef(null);
   const [introDone,setIntroDone] = useState(false);
 
   const selected = projects[active];
@@ -118,12 +119,13 @@ function App(){
   return <main>
     <section className={`opening ${entered?'opening-small':''}`} id="top">
       <div className="ocean"></div>
-      <video className="opening-video" src="/opening.mp4" autoPlay loop playsInline muted={!sound} preload="auto" ref={el=>{if(el){el.muted=!sound; if(el.paused) el.play().catch(()=>{});}}} onCanPlay={e=>e.currentTarget.classList.add('ready')}></video>
+      <video className="opening-video" src="/opening.mp4" poster="/opening-poster.jpg" autoPlay loop playsInline muted={!sound} preload="auto" ref={el=>{if(el){el.muted=!sound; if(el.paused) el.play().catch(()=>{});}}} onLoadedData={e=>e.currentTarget.classList.add('ready')}></video>
+      <audio ref={audioRef} src="/opening.m4a" loop preload="auto"></audio>
       <div className="ocean-grain"></div>
       <Emblem/>
       <button className="enter" onClick={enter}>the beginning <span>↘</span></button>
       <div className="opening-bottom"><span>PERSONAL WEBSITE</span><span>SCROLL / ENTER</span></div>
-      <button className="sound" onClick={()=>setSound(!sound)}>
+      <button className="sound" onClick={()=>{const a=audioRef.current; if(a){ if(sound){a.pause();} else {a.play().catch(()=>{});} } setSound(!sound);}}>
         {sound?<Volume2 size={13}/>:<VolumeX size={13}/>} {sound?'SOUND ON':'SOUND OFF'}
       </button>
     </section>
