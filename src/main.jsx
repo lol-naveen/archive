@@ -1,4 +1,3 @@
-
 import React, {useLayoutEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowUpRight, ArrowUp, Volume2, VolumeX} from 'lucide-react';
@@ -87,15 +86,7 @@ const tiles = [
 
 function Emblem(){
   return <div className="emblem" aria-label="Naveen emblem">
-    <svg viewBox="0 0 100 120">
-      <path d="M50 16 C42 28 58 31 50 42 C42 53 31 49 32 65 C33 79 43 86 50 86 C57 86 67 79 68 65 C69 49 58 53 50 42" fill="none" stroke="currentColor" strokeWidth="2.2"/>
-      <path d="M50 15 C39 9 40 1 48 5 C55 8 52 13 50 15 M51 17 C62 4 71 8 65 14 C60 18 55 18 51 17 M50 17 C48 5 55 0 58 8" fill="none" stroke="currentColor" strokeWidth="2"/>
-      <circle cx="43" cy="64" r="3" fill="currentColor"/>
-      <circle cx="57" cy="64" r="3" fill="currentColor"/>
-      <path d="M45 75 Q50 79 55 75 M50 69 L47 73 L53 73Z" fill="none" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M31 58 L20 53 M69 58 L80 53 M37 83 L30 91 M63 83 L70 91" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M49 87 L49 102 M43 96 L49 102 L55 96" stroke="currentColor" strokeWidth="1.5"/>
-    </svg>
+    <img src="/emblem.png" alt="Naveen emblem"/>
     <span>naveen</span>
   </div>;
 }

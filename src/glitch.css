@@ -45,3 +45,16 @@
 .ocean{display:none}
 .opening-video{opacity:0;transition:opacity 1.2s ease}
 .opening-video.ready{opacity:1}
+/* Emblem size: change only the number in the next line */
+.opening{--emblem:clamp(110px,24svh,200px)}
+.opening .emblem{gap:16px}
+.opening .emblem img{height:var(--emblem)!important;width:auto!important;max-width:70vw!important;object-fit:contain;display:block}
+.opening .emblem span{font-size:clamp(16px,1.8vw,24px);font-weight:700;letter-spacing:.12em;color:#fff;text-shadow:0 1px 12px #000}
+.opening .enter{top:calc(50% + clamp(100px,17svh,150px));font-weight:700;font-size:13px}
+/* Emblem, name and button: final settings */
+.opening{--emblem:clamp(130px,28svh,240px)}
+.opening .emblem{gap:0}
+.opening .emblem img{height:var(--emblem)!important;width:auto!important;max-width:70vw!important;object-fit:contain;display:block}
+.opening .emblem span{margin-top:calc(var(--emblem) * -0.12);font-size:13px;font-weight:690;letter-spacing:.1em;color:#fff;text-shadow:0 1px 10px #000}
+.opening .enter{top:calc(50% + var(--emblem) * .4 + 33px);font-weight:700;font-size:13px}
+@media(max-width:700px){.opening .emblem span{font-size:14px}}
