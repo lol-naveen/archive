@@ -64,7 +64,7 @@ function App(){
   return <main>
     <section className={`opening ${entered?'opening-small':''}`} id="top">
       <div className="ocean"></div>
-      <video className="opening-video" src="/opening.mp4" poster="/opening-poster.jpg" autoPlay loop playsInline muted={!sound} preload="auto" ref={el=>{if(el){el.muted=!sound; if(el.paused) el.play().catch(()=>{});}}} onLoadedData={e=>e.currentTarget.classList.add('ready')}></video>
+      <video className="opening-video" src="/opening.mp4" poster="/opening-poster.jpg" autoPlay loop playsInline muted preload="auto" ref={el=>{if(el){el.muted=true; if(el.paused) el.play().catch(()=>{});}}} onLoadedData={e=>e.currentTarget.classList.add('ready')}></video>
       <audio ref={audioRef} src="/opening.m4a" loop preload="auto"></audio>
       <div className="ocean-grain"></div>
       <Emblem/>

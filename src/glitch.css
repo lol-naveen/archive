@@ -60,3 +60,7 @@
 @media(max-width:700px){.opening .emblem span{font-size:14px}}
 .opening{background:#2f3d43 url('/opening-poster.jpg') center/cover no-repeat}
 .opening-video{opacity:1;transition:none}
+@media(max-width:700px){
+  .preview{height:auto;min-height:0}
+  .preview img{height:auto}
+}
